@@ -1,0 +1,272 @@
+/* =========================================================
+   HEADER / NAVIGATION STYLES
+   Component: Header
+   Reference: T00
+========================================================= */
+
+.header {
+  width: 100%;
+  background: var(--color-bg-white);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  z-index: 50;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.75rem;
+  gap: 2rem;
+}
+
+/* ── Logo ─────────────────────────────────────────────── */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Square G monogram box — references the gold-bordered box in T00 */
+.header__logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 1px solid var(--color-accent);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 1;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast);
+}
+
+.header__logo:hover .header__logo-mark {
+  border-color: var(--color-accent-dark);
+}
+
+.header__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.header__logo-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.015em;
+}
+
+.header__logo-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ── Desktop nav ──────────────────────────────────────── */
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  position: relative;
+  padding-block: 0.25rem;
+}
+
+.header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width var(--transition-fast);
+}
+
+.header__nav-link:hover {
+  color: var(--color-accent);
+}
+
+.header__nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Right Actions ────────────────────────────────────── */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Search button icon */
+.header__search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.header__search-btn:hover {
+  color: var(--color-accent);
+}
+
+/* Private Enquiry CTA button */
+.header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-dark);
+  color: var(--color-text-hero);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.375rem;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+  white-space: nowrap;
+}
+
+.header__cta:hover {
+  background: #383935;
+}
+
+/* ── Mobile Burger ────────────────────────────────────── */
+.header__burger {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text-primary);
+}
+
+.header__burger-line {
+  display: block;
+  width: 1.25rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.header__burger.open .header__burger-line:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.header__burger.open .header__burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.header__burger.open .header__burger-line:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Mobile Nav Drawer ────────────────────────────────── */
+.header__mobile-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-bg-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem var(--container-x) 2rem;
+  z-index: 100;
+}
+
+.header__mobile-drawer.open {
+  display: block;
+}
+
+.header__mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__mobile-link {
+  display: block;
+  padding: 0.875rem 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.375rem;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+}
+
+.header__mobile-link:hover {
+  color: var(--color-accent);
+}
+
+.header__mobile-cta {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .header__nav {
+    display: none;
+  }
+
+  .header__burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .header__cta {
+    display: none;
+  }
+}

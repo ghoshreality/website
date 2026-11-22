@@ -1,0 +1,320 @@
+/* =========================================================
+   FOOTER SECTION STYLES
+   Component: FooterSection
+   Reference: T05 — Royalest
+   
+   Contains:
+   - footer-banner: full-width dark photo CTA
+   - footer: deep charcoal grid with logo, nav, contact
+========================================================= */
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT BANNER
+═══════════════════════════════════════════════════════ */
+
+.footer-banner {
+  position: relative;
+  min-height: 32rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.footer-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.footer-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.3)  100%);
+}
+
+.footer-banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-block: 6rem;
+  max-width: 36rem;
+}
+
+.footer-banner__eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+}
+
+.footer-banner__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-text-hero);
+}
+
+.footer-banner__body {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: rgba(248, 247, 242, 0.7);
+  max-width: 30rem;
+}
+
+.footer-banner__cta {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+
+.footer {
+  background: var(--color-bg-dark);
+  padding-block: 5rem 3rem;
+}
+
+/* ── Top row ──────────────────────────────────────────── */
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1.2fr;
+  gap: 4rem;
+}
+
+/* ── Brand column ─────────────────────────────────────── */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.footer__logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-accent);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--color-text-hero);
+  flex-shrink: 0;
+}
+
+.footer__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.footer__logo-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-hero);
+  letter-spacing: 0.01em;
+}
+
+.footer__logo-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 242, 0.4);
+}
+
+.footer__desc {
+  font-size: 0.875rem;
+  color: rgba(248, 247, 242, 0.5);
+  line-height: 1.75;
+  max-width: 28rem;
+}
+
+/* Social links */
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: rgba(248, 247, 242, 0.4);
+  border: 1px solid rgba(248, 247, 242, 0.12);
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  color: var(--color-accent-light);
+  border-color: var(--color-accent);
+}
+
+/* ── Navigation column ────────────────────────────────── */
+.footer__nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.footer__nav-heading {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 242, 0.35);
+}
+
+.footer__nav-link {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  color: rgba(248, 247, 242, 0.6);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer__nav-link:hover {
+  color: var(--color-text-hero);
+}
+
+/* ── Contact column ───────────────────────────────────── */
+.footer__contact {
+  margin-top: 0;
+}
+
+.footer__contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.footer__contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer__contact-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 242, 0.3);
+}
+
+.footer__contact-item span:not(.footer__contact-label) {
+  font-size: 0.875rem;
+  color: rgba(248, 247, 242, 0.55);
+  line-height: 1.5;
+}
+
+.footer__contact-link {
+  font-size: 0.875rem;
+  color: rgba(248, 247, 242, 0.55);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer__contact-link:hover {
+  color: var(--color-accent-light);
+}
+
+/* ── Separator ────────────────────────────────────────── */
+.footer__sep {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-block: 3rem 2rem;
+}
+
+/* ── Bottom bar ───────────────────────────────────────── */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer__copy {
+  font-size: 0.8125rem;
+  color: rgba(248, 247, 242, 0.3);
+}
+
+.footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(248, 247, 242, 0.25);
+  font-size: 0.75rem;
+}
+
+.footer__legal-link {
+  color: rgba(248, 247, 242, 0.35);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer__legal-link:hover {
+  color: rgba(248, 247, 242, 0.65);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer__brand {
+    grid-column: auto;
+  }
+
+  .footer-banner__content {
+    padding-block: 4rem;
+  }
+}

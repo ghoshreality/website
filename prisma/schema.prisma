@@ -1,0 +1,29 @@
+// Prisma Schema — Ghosh Realtors
+// Manages enquiry submissions for Phase 1 (Coming Soon).
+// Property and listing tables will be added in Phase 2.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enquiry Submissions ─────────────────────────────────────────────────────
+// Stores all enquiry form submissions from the Coming Soon landing page.
+// Linked to the /api/enquiry route handler.
+
+model Enquiry {
+  id          Int      @id @default(autoincrement())
+  fullName    String
+  phone       String
+  email       String?
+  category    String
+  message     String?
+  submittedAt DateTime @default(now())
+  ipAddress   String?
+
+  @@map("enquiries")
+}

@@ -1,0 +1,49 @@
+/* =========================================================
+   SECTION HEADING STYLES
+   Component: SectionHeading
+   Reference: T00
+   Scoped to .section-heading class hierarchy.
+========================================================= */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.section-heading .eyebrow {
+  /* Accent eyebrow label — see globals.css for base style */
+}
+
+.section-heading__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.section-heading__title--light {
+  color: var(--color-text-hero);
+}
+
+.section-heading__body {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  max-width: 36rem;
+}
+
+.section-heading__body--light {
+  color: rgba(248, 247, 242, 0.75);
+}
+
+/* Eyebrow light variant */
+.eyebrow--light {
+  color: var(--color-accent-light);
+}
+
+.eyebrow--light::before {
+  background: var(--color-accent-light);
+}

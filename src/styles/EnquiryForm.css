@@ -1,0 +1,160 @@
+/* =========================================================
+   ENQUIRY FORM STYLES
+   Component: EnquiryForm
+   Reference: T08
+   
+   Clean form layout with 2-column rows.
+   All form field styles inherit from globals.css (.form-*).
+   Component-specific styles only here.
+========================================================= */
+
+/* ── Form wrapper ─────────────────────────────────────── */
+.enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.enquiry-form__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.015em;
+  margin-bottom: 1.75rem;
+  line-height: 1.2;
+}
+
+/* ── Form ─────────────────────────────────────────────── */
+.enquiry-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Two-column row */
+.enquiry-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Optional label */
+.enquiry-form__optional {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.6875rem;
+  color: var(--color-border-medium);
+}
+
+/* ── API error ────────────────────────────────────────── */
+.enquiry-form__api-error {
+  padding: 0.875rem 1rem;
+  background: rgba(192, 57, 43, 0.06);
+  border: 1px solid rgba(192, 57, 43, 0.25);
+  color: #c0392b;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ── Action row ───────────────────────────────────────── */
+.enquiry-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.enquiry-form__submit {
+  flex: 1;
+  min-width: 200px;
+  justify-content: center;
+  position: relative;
+}
+
+.enquiry-form__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.enquiry-form__whatsapp {
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+/* Loading spinner */
+.enquiry-form__spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Privacy note ─────────────────────────────────────── */
+.enquiry-form__privacy {
+  font-size: 0.75rem;
+  color: var(--color-border-medium);
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+/* ── Success state ────────────────────────────────────── */
+.enquiry-form--success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 2rem 0;
+}
+
+.enquiry-form__success-icon {
+  margin-bottom: 0.5rem;
+}
+
+.enquiry-form__success-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.enquiry-form__success-body {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  max-width: 32rem;
+}
+
+.enquiry-form__reset-btn {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .enquiry-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enquiry-form__submit,
+  .enquiry-form__whatsapp {
+    width: 100%;
+    justify-content: center;
+    min-width: 0;
+  }
+}

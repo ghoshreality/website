@@ -1,0 +1,148 @@
+/* =========================================================
+   SERVICES SECTION STYLES
+   Component: ServicesSection
+   Reference: T03 / T00
+========================================================= */
+
+.services {
+  background: var(--color-bg-secondary);
+}
+
+.services__header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services__header .eyebrow {
+  padding-top: 0.5rem;
+}
+
+.services__header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.services__heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.services__intro {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  max-width: 36rem;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.service-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.service-card__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #E2DFD6;
+  background-image: linear-gradient(135deg, #ECE8DF 0%, #DCD7CB 100%);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.service-card__number {
+  position: absolute;
+  bottom: 0.875rem;
+  left: 0.875rem;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: rgba(248, 247, 242, 0.95);
+  background: rgba(32, 33, 31, 0.5);
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.08em;
+}
+
+.service-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem 1.5rem 1.25rem;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.service-card__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.service-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.service-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-self: flex-end;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  margin-top: 0.5rem;
+}
+
+.service-card__cta:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services__header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}

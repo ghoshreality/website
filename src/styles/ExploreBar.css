@@ -1,0 +1,268 @@
+/* =========================================================
+   EXPLORE BAR & STICKY MORPH BAR STYLES
+   Component: ExploreBar & StickyMorphBar
+   Reference: T00
+========================================================= */
+
+/* ── Hero Docked Explore Bar — Centered ────────────────── */
+.explore-bar--hero {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto; /* Perfectly centered horizontally */
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+  position: relative;
+  z-index: 20;
+}
+
+.explore-bar__grid {
+  display: flex;
+  align-items: stretch;
+  height: 4.5rem;
+}
+
+/* Columns */
+.explore-bar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-right: 1px solid var(--color-border);
+  min-width: 0;
+  cursor: pointer;
+  background: transparent;
+  transition: background-color var(--transition-fast);
+}
+
+.explore-bar__item:hover {
+  background-color: #FAF8F5;
+}
+
+.explore-bar__label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.explore-bar__value {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Explore Submit Button */
+.explore-bar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0 2rem;
+  background: var(--color-bg-dark);
+  color: var(--color-text-hero);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.explore-bar__btn:hover {
+  background-color: #383935;
+}
+
+
+/* =========================================================
+   STICKY MORPH BAR
+   State A (Hero visible): Hidden at top
+   State B (Past hero): Sticky Explore Bar across viewport top
+   State C (Hover / Focus): Morphs into Navigation Bar
+   State D (Mouse leaves): Returns to Sticky Explore Bar
+========================================================= */
+
+.sticky-morph-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 4.75rem;
+  background: var(--color-bg-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  z-index: 999;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 350ms cubic-bezier(0.25, 0.1, 0.25, 1),
+              opacity 300ms ease;
+}
+
+/* Visible when user scrolls beyond hero */
+.sticky-morph-bar--visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Container for both morphing layers */
+.sticky-morph-bar__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer 1: Sticky Explore Bar */
+.sticky-morph-bar__explore-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  transition: opacity 300ms ease, transform 300ms ease;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sticky-morph-bar__explore-layer .explore-bar__grid {
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle brand mark on the sticky explore bar */
+.sticky-morph-bar__brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.sticky-morph-bar__brand-badge .header__logo-mark {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.05rem;
+}
+
+.sticky-morph-bar__hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-left: auto;
+  padding-right: 1rem;
+}
+
+/* Layer 2: Navigation Bar (revealed on hover/focus) */
+.sticky-morph-bar__nav-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-white);
+  transition: opacity 300ms ease, transform 300ms ease;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+/* When morphed into Navigation Bar */
+.sticky-morph-bar--morphed .sticky-morph-bar__explore-layer {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+.sticky-morph-bar--morphed .sticky-morph-bar__nav-layer {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Mobile tap trigger bar */
+.sticky-morph-bar__mobile-bar {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--container-x);
+}
+
+.sticky-morph-bar__mobile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.sticky-morph-bar__mobile-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  padding: 0.25rem 0.5rem;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .explore-bar--hero {
+    max-width: 100%;
+  }
+
+  .explore-bar__item:nth-child(n+3) {
+    display: none;
+  }
+
+  .sticky-morph-bar__explore-layer,
+  .sticky-morph-bar__nav-layer {
+    display: none;
+  }
+
+  .sticky-morph-bar__mobile-bar {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-bar__item:nth-child(2) {
+    display: none;
+  }
+
+  .explore-bar__grid {
+    height: 4rem;
+  }
+
+  .explore-bar__btn {
+    padding: 0 1.25rem;
+    font-size: 0.6875rem;
+  }
+}
