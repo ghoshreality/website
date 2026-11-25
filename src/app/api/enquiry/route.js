@@ -1,130 +1,192 @@
-/* =========================================================
-   API ROUTE: /api/enquiry
-   Method: POST
-   Purpose: Receives and stores enquiry form submissions.
-   
-   Security:
-   - Input validated server-side before DB write
-   - Database credentials in environment variables only
-   - IP address captured for basic spam tracking
-   - No secrets exposed to client
-========================================================= */
-
 import { NextResponse } from 'next/server';
+import nodemailer from 'nodemailer';
+import { isValidEmail, isValidPhone } from '@/lib/validations/formValidations';
 
-/* ── Prisma client helper ──────────────────────────────────
- * Safe dynamic access only when DATABASE_URL is present,
- * avoiding top-level await and webpack chunk splitting issues.
- */
-let prisma = null;
+export const runtime = 'nodejs';
 
-function getPrisma() {
-  if (!process.env.DATABASE_URL) return null;
-  if (!prisma) {
-    try {
-      const { PrismaClient } = require('@prisma/client');
-      prisma = new PrismaClient();
-    } catch {
-      return null;
+const MAX_FIELD_LENGTHS = {
+  fullName: 120,
+  phone: 32,
+  email: 254,
+  category: 80,
+  message: 5000,
+};
+
+// A small per-process throttle. Use an edge/WAF rate limit for multi-instance deployments.
+const recentSubmissions = new Map();
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 5;
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]);
+}
+
+function cleanField(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function getClientKey(request) {
+  // Only trust this header when the hosting platform overwrites it with the client IP.
+  return request.headers.get('x-real-ip') || 'unknown';
+}
+
+function isRateLimited(key, now = Date.now()) {
+  const timestamps = (recentSubmissions.get(key) || []).filter(
+    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS
+  );
+
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    recentSubmissions.set(key, timestamps);
+    return true;
+  }
+
+  timestamps.push(now);
+  recentSubmissions.set(key, timestamps);
+
+  // Bound memory usage in long-running single-process deployments.
+  if (recentSubmissions.size > 1000) {
+    for (const [storedKey, storedTimestamps] of recentSubmissions) {
+      if (storedTimestamps.every((timestamp) => now - timestamp >= RATE_LIMIT_WINDOW_MS)) {
+        recentSubmissions.delete(storedKey);
+      }
     }
   }
-  return prisma;
+
+  return false;
 }
 
-/* ── Validation helpers ──────────────────────────────── */
-function isValidPhone(value) {
-  const digits = value.replace(/[\s\-().+]/g, '');
-  return /^\d{10,13}$/.test(digits);
+function createTransport() {
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT);
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  if (!host || !Number.isInteger(port) || port < 1 || port > 65535 || !user || !pass) {
+    return null;
+  }
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
 }
 
-function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+function buildEmail(enquiry, submittedAt) {
+  const fields = [
+    ['Full name', enquiry.fullName],
+    ['Phone number', enquiry.phone],
+    ['Email address', enquiry.email || 'Not provided'],
+    ['Enquiry category', enquiry.category],
+    ['Additional message', enquiry.message || 'Not provided'],
+    ['Submitted', submittedAt.toISOString()],
+  ];
+
+  const text = [
+    'New Ghosh Realtors property enquiry',
+    '',
+    ...fields.map(([label, value]) => `${label}: ${value}`),
+  ].join('\n');
+
+  const rows = fields.map(([label, value]) => `
+    <tr>
+      <th align="left" valign="top" style="padding:12px 16px;border-bottom:1px solid #e7e4dc;color:#77766f;font-size:12px;font-weight:500;text-align:left;">${escapeHtml(label)}</th>
+      <td valign="top" style="padding:12px 16px;border-bottom:1px solid #e7e4dc;color:#242522;font-size:14px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(value)}</td>
+    </tr>`).join('');
+
+  const html = `<!doctype html>
+  <html lang="en">
+    <body style="margin:0;padding:32px 16px;background:#f3f1eb;font-family:Arial,sans-serif;color:#242522;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#fffefb;border:1px solid #dedcd4;border-collapse:collapse;">
+        <tr><td style="padding:28px 24px;background:#20211f;color:#f8f7f2;">
+          <p style="margin:0 0 8px;color:#d4c5a0;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Ghosh Realtors</p>
+          <h1 style="margin:0;font-family:Georgia,serif;font-size:26px;font-weight:400;">New property enquiry</h1>
+        </td></tr>
+        <tr><td style="padding:16px 8px 8px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">${rows}
+        </table></td></tr>
+      </table>
+    </body>
+  </html>`;
+
+  return { text, html };
 }
 
-/* ── POST handler ────────────────────────────────────── */
 export async function POST(request) {
-  /* 1. Parse request body */
   let body;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { success: false, message: 'Invalid request body.' },
-      { status: 400 }
-    );
+    return NextResponse.json({ success: false, message: 'Invalid request body.' }, { status: 400 });
   }
 
-  const { fullName, phone, email, category, message } = body;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ success: false, message: 'Invalid request body.' }, { status: 400 });
+  }
 
-  /* 2. Server-side validation */
+  const fullName = cleanField(body.fullName);
+  const phone = cleanField(body.phone);
+  const email = cleanField(body.email);
+  const category = cleanField(body.category);
+  const message = cleanField(body.message);
+  const values = { fullName, phone, email, category, message };
   const errors = {};
 
-  if (!fullName?.trim()) errors.fullName = 'Full name is required.';
-  if (!phone?.trim()) {
-    errors.phone = 'Phone number is required.';
-  } else if (!isValidPhone(phone)) {
-    errors.phone = 'Invalid phone number.';
+  for (const [field, maxLength] of Object.entries(MAX_FIELD_LENGTHS)) {
+    if (values[field].length > maxLength) errors[field] = `Must be ${maxLength} characters or fewer.`;
   }
-  if (email && !isValidEmail(email)) {
-    errors.email = 'Invalid email address.';
-  }
-  if (!category?.trim()) errors.category = 'Enquiry category is required.';
+  if (!fullName) errors.fullName = 'Full name is required.';
+  if (!phone) errors.phone = 'Phone number is required.';
+  else if (!isValidPhone(phone)) errors.phone = 'Invalid phone number.';
+  if (!email) errors.email = 'Email address is required.';
+  else if (!isValidEmail(email)) errors.email = 'Invalid email address.';
+  if (!category) errors.category = 'Enquiry category is required.';
 
-  if (Object.keys(errors).length > 0) {
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ success: false, message: 'Validation failed.', errors }, { status: 422 });
+  }
+
+  if (isRateLimited(getClientKey(request))) {
     return NextResponse.json(
-      { success: false, message: 'Validation failed.', errors },
-      { status: 422 }
+      { success: false, message: 'Too many enquiries were submitted. Please try again shortly.' },
+      { status: 429 }
     );
   }
 
-  /* 3. Capture IP for spam tracking */
-  const ipAddress =
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    request.headers.get('x-real-ip') ||
-    null;
-
-  /* 4. Save to database (if configured) */
-  const db = getPrisma();
-
-  if (!db) {
-    /*
-     * Database not yet configured (Phase 1 Coming Soon holding state).
-     * Log securely on the server and return a clear advisory message.
-     */
-    console.log('[enquiry API] Advisory enquiry received:', {
-      fullName: fullName.trim(),
-      phone: phone.trim(),
-      email: email?.trim() || null,
-      category: category.trim(),
-      message: message?.trim() || null,
-      time: new Date().toISOString(),
-    });
-
+  const recipient = process.env.ENQUIRY_RECIPIENT_EMAIL || 'ghoshrealitykolkata@gmail.com';
+  const sender = process.env.SMTP_FROM;
+  const transport = createTransport();
+  if (!recipient || !isValidEmail(recipient) || !sender || !isValidEmail(sender) || !transport) {
+    console.error('[enquiry API] Email delivery is not configured.');
     return NextResponse.json(
-      {
-        success: true,
-        message: 'Your enquiry has been received. Our advisory team will be in touch shortly.',
-      },
-      { status: 200 }
+      { success: false, message: 'Enquiry email is temporarily unavailable. Please contact us directly.' },
+      { status: 503 }
     );
   }
+
+  const submittedAt = new Date();
+  const { text, html } = buildEmail(values, submittedAt);
 
   try {
-    await db.enquiry.create({
-      data: {
-        fullName:  fullName.trim(),
-        phone:     phone.trim(),
-        email:     email?.trim() || null,
-        category:  category.trim(),
-        message:   message?.trim() || null,
-        ipAddress,
-      },
+    await transport.sendMail({
+      from: sender,
+      to: recipient,
+      replyTo: email || undefined,
+      subject: 'New Property Enquiry — Ghosh Realtors',
+      text,
+      html,
     });
-  } catch (dbError) {
-    console.error('[enquiry API] Database error:', dbError);
+  } catch (error) {
+    console.error('[enquiry API] Email delivery failed:', error?.code || 'unknown error');
     return NextResponse.json(
-      { success: false, message: 'Unable to save your enquiry. Please try again or reach out via WhatsApp.' },
-      { status: 500 }
+      { success: false, message: 'Unable to deliver your enquiry right now. Please try again or contact us directly.' },
+      { status: 502 }
     );
   }
 
@@ -134,7 +196,6 @@ export async function POST(request) {
   );
 }
 
-/* Only POST is supported on this route */
 export async function GET() {
   return NextResponse.json({ message: 'Method not allowed.' }, { status: 405 });
 }

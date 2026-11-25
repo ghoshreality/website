@@ -45,7 +45,7 @@ const CATEGORIES = [
 const INITIAL_FORM = {
   fullName:  '',
   phone:     '',
-  email:     '',
+    email:     '',
   category:  '',
   message:   '',
 };
@@ -96,7 +96,9 @@ export default function EnquiryForm({ whatsapp }) {
       newErrors.phone = 'Please enter a valid phone number.';
     }
 
-    if (form.email && !validateEmail(form.email)) {
+    if (!form.email.trim()) {
+      newErrors.email = 'Email address is required.';
+    } else if (!validateEmail(form.email)) {
       newErrors.email = 'Please enter a valid email address.';
     }
 
@@ -112,8 +114,8 @@ export default function EnquiryForm({ whatsapp }) {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!validate()) return;
     if (status === 'submitting') return; // Prevent duplicate submissions
+    if (!validate()) return;
 
     setStatus('submitting');
     setApiError('');
@@ -125,11 +127,16 @@ export default function EnquiryForm({ whatsapp }) {
         body: JSON.stringify(form),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         // Server returned an error
-        throw new Error(data.message || 'Something went wrong. Please try again.');
+        const validationMessage = data.errors && Object.values(data.errors)[0];
+        throw new Error(validationMessage || data.message || 'Something went wrong. Please try again.');
+      }
+
+      if (data.success !== true) {
+        throw new Error(data.message || 'Unable to confirm delivery. Please try again.');
       }
 
       // Success — show confirmation and reset form
@@ -241,7 +248,7 @@ export default function EnquiryForm({ whatsapp }) {
         <div className="enquiry-form__row">
           <div className="form-field">
             <label htmlFor="email" className="form-label">
-              Email Address <span className="enquiry-form__optional">(optional)</span>
+              Email Address <span aria-label="required">*</span>
             </label>
             <input
               id="email"
@@ -252,6 +259,8 @@ export default function EnquiryForm({ whatsapp }) {
               value={form.email}
               onChange={handleChange}
               autoComplete="email"
+              required
+              aria-required="true"
               aria-describedby={errors.email ? 'email-error' : undefined}
             />
             {errors.email && (
