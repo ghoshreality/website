@@ -3,25 +3,34 @@
    Reference: T05 — Royalest
 ========================================================= */
 
-'use client';
+"use client";
 
-import Image from 'next/image';
+import Image from "next/image";
 
 const FOOTER_NAV = [
-  { label: 'Properties',   href: '#presence'      },
-  { label: 'Our Presence', href: '#presence'      },
-  { label: 'About Us',     href: '#about'         },
-  { label: 'Services',     href: '#services'      },
-  { label: 'Why Us',       href: '#why-choose-us' },
-  { label: 'Contact',      href: '#contact'       },
+  { label: "Properties", href: "#presence" },
+  { label: "Our Presence", href: "#presence" },
+  { label: "About Us", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Why Us", href: "#why-choose-us" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const SOCIALS = [
   {
-    label: 'Instagram',
-    href: 'https://instagram.com',
+    label: "Instagram",
+    href: "https://instagram.com",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <rect x="2" y="2" width="20" height="20" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -29,8 +38,8 @@ const SOCIALS = [
     ),
   },
   {
-    label: 'Facebook',
-    href: 'https://facebook.com',
+    label: "Facebook",
+    href: "https://facebook.com",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
@@ -38,8 +47,8 @@ const SOCIALS = [
     ),
   },
   {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com',
+    label: "LinkedIn",
+    href: "https://linkedin.com",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
@@ -51,23 +60,26 @@ const SOCIALS = [
 
 export default function FooterSection() {
   function handleNavClick(e, href) {
-    if (href.startsWith('#')) {
+    if (href.startsWith("#")) {
       e.preventDefault();
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     }
   }
 
   return (
     <>
       {/* ── Contact Banner (Local Asset) ────────────────── */}
-      <div className="footer-banner" aria-label="Get in touch with Ghosh Realtors">
+      <div
+        className="footer-banner"
+        aria-label="Get in touch with Ghosh Realtors"
+      >
         <div className="footer-banner__bg img-zoom-wrap">
           <Image
-            src="/images/hero-bg.jpg"
+            src="/images/footer.jpg"
             alt="Premium residential exterior — Ghosh Realtors"
             fill
             sizes="100vw"
-            style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
+            style={{ objectFit: "cover", objectPosition: "center 40%" }}
             loading="lazy"
           />
         </div>
@@ -76,17 +88,19 @@ export default function FooterSection() {
         <div className="container-editorial footer-banner__content">
           <p className="footer-banner__eyebrow">Begin Your Journey</p>
           <h2 className="footer-banner__heading">
-            Let's find your<br />next address.
+            Let's find your
+            <br />
+            next address.
           </h2>
           <p className="footer-banner__body">
-            Reach out for a private conversation with one of our advisors.
-            No pressure, no obligation — just an honest discussion about
-            what you are looking for.
+            Reach out for a private conversation with one of our advisors. No
+            pressure, no obligation — just an honest discussion about what you
+            are looking for.
           </p>
           <a
             href="#contact"
             className="text-cta text-cta-light footer-banner__cta"
-            onClick={(e) => handleNavClick(e, '#contact')}
+            onClick={(e) => handleNavClick(e, "#contact")}
           >
             Get in Touch
             <span aria-hidden="true">→</span>
@@ -97,22 +111,26 @@ export default function FooterSection() {
       {/* ── Footer ────────────────────────────────────── */}
       <footer className="footer" role="contentinfo">
         <div className="container-editorial">
-
           <div className="footer__top">
-
             {/* Logo + description */}
             <div className="footer__brand">
-              <a href="/" className="footer__logo" aria-label="Ghosh Realtors — Home">
-                <span className="footer__logo-mark" aria-hidden="true">G</span>
+              <a
+                href="/"
+                className="footer__logo"
+                aria-label="Ghosh Realtors — Home"
+              >
+                <span className="footer__logo-mark" aria-hidden="true">
+                  G
+                </span>
                 <span className="footer__logo-text">
                   <span className="footer__logo-name">Ghosh Realtors</span>
                   <span className="footer__logo-sub">Kolkata · Since 1989</span>
                 </span>
               </a>
               <p className="footer__desc">
-                A private property advisory practice rooted in Kolkata,
-                guided by decades of local knowledge and a belief that
-                every property decision deserves thoughtful, personal guidance.
+                A private property advisory practice rooted in Kolkata, guided
+                by decades of local knowledge and a belief that every property
+                decision deserves thoughtful, personal guidance.
               </p>
 
               <div className="footer__socials" aria-label="Social media">
@@ -166,7 +184,10 @@ export default function FooterSection() {
                 </div>
                 <div className="footer__contact-item">
                   <span className="footer__contact-label">Email</span>
-                  <a href="mailto:enquiries@ghoshrealtors.com" className="footer__contact-link">
+                  <a
+                    href="mailto:enquiries@ghoshrealtors.com"
+                    className="footer__contact-link"
+                  >
                     enquiries@ghoshrealtors.com
                   </a>
                 </div>
@@ -176,7 +197,6 @@ export default function FooterSection() {
                 </div>
               </div>
             </div>
-
           </div>
 
           <div className="footer__sep" />
@@ -186,12 +206,15 @@ export default function FooterSection() {
               © {new Date().getFullYear()} Ghosh Realtors. All rights reserved.
             </p>
             <div className="footer__legal">
-              <a href="/privacy" className="footer__legal-link">Privacy Policy</a>
+              <a href="/privacy" className="footer__legal-link">
+                Privacy Policy
+              </a>
               <span aria-hidden="true">·</span>
-              <a href="/terms" className="footer__legal-link">Terms of Use</a>
+              <a href="/terms" className="footer__legal-link">
+                Terms of Use
+              </a>
             </div>
           </div>
-
         </div>
       </footer>
     </>

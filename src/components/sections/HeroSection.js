@@ -37,7 +37,7 @@ export default function HeroSection() {
         {/* Background Photograph — Local Asset (T00 Reference) */}
         <div className="hero__media">
           <Image
-            src="/images/hero-bg.jpg"
+            src="/images/hero.png"
             alt="Warm architectural living room interior — Ghosh Realtors, Kolkata"
             fill
             priority
