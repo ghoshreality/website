@@ -13,15 +13,15 @@ The code presents advisory services for buying, selling, renting/leasing, invest
 
 ## Current functionality
 - **Implemented:** hero, geographical presence, about/statistics, services, differentiators, contact, and footer sections.
-- **Implemented:** responsive navigation and Explore/Sticky Morph Bar.
+- **Implemented:** responsive navigation and Explore/Sticky Morph Bar, with Explore and Properties navigation routed to `/properties`.
+- **Implemented:** `/properties` discovery page (`Discover Properties`) and reusable `/properties/[slug]` template (`PropertyDetailTemplate`) powered by `src/data/properties.js`. Srijan Orizon and Aizan Property have dedicated URLs and share the same modular page structure. Both are explicitly in client-review mode: unverified project facts and unavailable images render labelled placeholders; legacy illustrative sample records are excluded from the public catalogue. The template includes the hero, overview, status/legal details, visual showcase, amenities, floor plans, specifications, location, related-property links, contextual enquiry (`propertyName` and `propertySlug` passed to `/api/enquiry`), filters/sorting, and 404 handling.
 - **Implemented:** enquiry form for name, phone, required email, category, and optional message.
 - **Implemented in this change:** SMTP notification via POST /api/enquiry.
 - **Present but conditional:** Prisma Enquiry model; source route database write only if DATABASE_URL is configured.
-- **Unconfirmed:** business claims, statistics, and contact details represented by placeholders or hardcoded copy require owner verification.
+- **Unconfirmed:** Srijan Orizon and Aizan Property particulars, imagery, brochure assets, and contact details represented by placeholders or hardcoded copy require owner verification.
 
 ## Planned and unconfirmed functionality
-- Property/listing data is mentioned in schema comments but is not implemented.
-- Search, listing pages, accounts, CMS, and transactions are not implemented; scope/timing is TODO.
+- Verified live property inventory, CMS/database-backed property management, and user accounts remain pending; scope/timing is TODO.
 
 ## User journey and requirements
 1. Visitor explores the landing page and navigates to Contact.

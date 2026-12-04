@@ -81,7 +81,6 @@ export default function AboutSection() {
               className="about__image"
               sizes="(max-width: 768px) 100vw, 50vw"
               loading="lazy"
-              style={{ objectFit: "cover" }}
             />
           </div>
         </div>

@@ -7,6 +7,8 @@
 
 'use client';
 
+import Link from 'next/link';
+
 export const EXPLORE_COLUMNS = [
   { label: 'Neighbourhood',  value: 'All Kolkata'   },
   { label: 'Property Type',   value: 'Any property'  },
@@ -15,13 +17,6 @@ export const EXPLORE_COLUMNS = [
 ];
 
 export default function ExploreBar({ className = '' }) {
-  function handleExploreClick() {
-    const target = document.querySelector('#presence') || document.querySelector('#contact');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
   return (
     <div
       className={`explore-bar explore-bar--hero ${className}`}
@@ -36,12 +31,11 @@ export default function ExploreBar({ className = '' }) {
           </div>
         ))}
 
-        {/* Explore Button */}
-        <button
-          type="button"
+        {/* Explore Button — routes to the Property Listing page */}
+        <Link
+          href="/properties"
           className="explore-bar__btn"
           aria-label="Explore Kolkata properties"
-          onClick={handleExploreClick}
         >
           <svg
             width="14"
@@ -58,7 +52,7 @@ export default function ExploreBar({ className = '' }) {
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           Explore
-        </button>
+        </Link>
       </div>
     </div>
   );

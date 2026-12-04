@@ -12,22 +12,29 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 export const NAV_LINKS = [
-  { label: 'Properties', href: '#presence' },
-  { label: 'Kolkata',    href: '#presence' },
-  { label: 'Our story',  href: '#about'    },
-  { label: 'Contact',    href: '#contact'  },
+  { label: 'Properties', href: '/properties' },
+  { label: 'Kolkata',    href: '/#presence'  },
+  { label: 'Our story',  href: '/#about'     },
+  { label: 'Contact',    href: '/#contact'   },
 ];
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   function handleNavClick(e, href) {
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-      setMobileOpen(false);
+    setMobileOpen(false);
+    if (href.startsWith('/#') && pathname === '/') {
+      const hash = href.slice(1);
+      const target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   }
 
@@ -36,7 +43,14 @@ export default function Header() {
       <div className="container-editorial header__inner">
         {/* ── Logo ── */}
         <Link href="/" className="header__logo" aria-label="Ghosh Realtors — Home">
-          <span className="header__logo-mark" aria-hidden="true">G</span>
+          <Image
+            src="/images/ghosh-realtors-emblem.png"
+            alt=""
+            aria-hidden="true"
+            className="header__logo-mark"
+            width={400}
+            height={260}
+          />
           <span className="header__logo-text">
             <span className="header__logo-name">Ghosh Realtors</span>
             <span className="header__logo-sub">Kolkata · Since 1989</span>
@@ -46,43 +60,47 @@ export default function Header() {
         {/* ── Desktop Navigation ── */}
         <nav className="header__nav" aria-label="Primary navigation">
           <ul className="header__nav-list" role="list">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="header__nav-link"
-                  onClick={(e) => handleNavClick(e, link.href)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive =
+                link.href === '/properties' && pathname?.startsWith('/properties');
+              return (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className={`header__nav-link ${isActive ? 'header__nav-link--active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         {/* ── Right Actions ── */}
         <div className="header__actions">
-          {/* Search icon */}
-          <button
-            type="button"
+          {/* Search icon — navigates to Property Listing page */}
+          <Link
+            href="/properties"
             className="header__search-btn"
-            aria-label="Search properties"
-            onClick={(e) => handleNavClick(e, '#presence')}
+            aria-label="Browse properties"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-          </button>
+          </Link>
 
           {/* Private Enquiry CTA */}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="header__cta"
-            onClick={(e) => handleNavClick(e, '#contact')}
+            onClick={(e) => handleNavClick(e, '/#contact')}
           >
             Private Enquiry
-          </a>
+          </Link>
 
           {/* Mobile hamburger */}
           <button
@@ -104,23 +122,23 @@ export default function Header() {
         <ul className="header__mobile-list" role="list">
           {NAV_LINKS.map((link) => (
             <li key={link.label}>
-              <a
+              <Link
                 href={link.href}
                 className="header__mobile-link"
                 onClick={(e) => handleNavClick(e, link.href)}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="header__cta header__mobile-cta"
-          onClick={(e) => handleNavClick(e, '#contact')}
+          onClick={(e) => handleNavClick(e, '/#contact')}
         >
           Private Enquiry
-        </a>
+        </Link>
       </div>
     </header>
   );

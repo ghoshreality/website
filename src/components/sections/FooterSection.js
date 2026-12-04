@@ -6,14 +6,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 const FOOTER_NAV = [
-  { label: "Properties", href: "#presence" },
-  { label: "Our Presence", href: "#presence" },
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-choose-us" },
-  { label: "Contact", href: "#contact" },
+  { label: "Properties", href: "/properties" },
+  { label: "Our Presence", href: "/#presence" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Why Us", href: "/#why-choose-us" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const SOCIALS = [
@@ -59,8 +61,32 @@ const SOCIALS = [
 ];
 
 export default function FooterSection() {
+  const footerRef = useRef(null);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer || !('IntersectionObserver' in window)) return;
+
+    footer.classList.add('footer--ready');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        footer.classList.add('footer--revealed');
+        observer.disconnect();
+      }
+    }, { threshold: 0.08 });
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   function handleNavClick(e, href) {
-    if (href.startsWith("#")) {
+    if (href.startsWith("/#") && window.location.pathname === "/") {
+      const target = document.querySelector(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    } else if (href.startsWith("#")) {
       e.preventDefault();
       document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     }
@@ -79,7 +105,7 @@ export default function FooterSection() {
             alt="Premium residential exterior — Ghosh Realtors"
             fill
             sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "center 40%" }}
+            className="footer-banner__image"
             loading="lazy"
           />
         </div>
@@ -97,36 +123,41 @@ export default function FooterSection() {
             pressure, no obligation — just an honest discussion about what you
             are looking for.
           </p>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="text-cta text-cta-light footer-banner__cta"
-            onClick={(e) => handleNavClick(e, "#contact")}
+            onClick={(e) => handleNavClick(e, "/#contact")}
           >
             Get in Touch
             <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
       </div>
 
       {/* ── Footer ────────────────────────────────────── */}
-      <footer className="footer" role="contentinfo">
+      <footer ref={footerRef} className="footer" role="contentinfo">
         <div className="container-editorial">
           <div className="footer__top">
             {/* Logo + description */}
             <div className="footer__brand">
-              <a
+              <Link
                 href="/"
                 className="footer__logo"
                 aria-label="Ghosh Realtors — Home"
               >
-                <span className="footer__logo-mark" aria-hidden="true">
-                  G
-                </span>
+                <Image
+                  src="/images/ghosh-realtors-emblem.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="footer__logo-mark"
+                  width={400}
+                  height={260}
+                />
                 <span className="footer__logo-text">
                   <span className="footer__logo-name">Ghosh Realtors</span>
-                  <span className="footer__logo-sub">Kolkata · Since 1989</span>
+                  <span className="footer__logo-sub">Kolkata</span>
                 </span>
-              </a>
+              </Link>
               <p className="footer__desc">
                 A private property advisory practice rooted in Kolkata, guided
                 by decades of local knowledge and a belief that every property
@@ -155,13 +186,13 @@ export default function FooterSection() {
               <ul role="list">
                 {FOOTER_NAV.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="footer__nav-link"
                       onClick={(e) => handleNavClick(e, link.href)}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

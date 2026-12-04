@@ -5,11 +5,15 @@ Next.js 15 App Router, React 19, JavaScript, Node.js Route Handlers, CSS stylesh
 
 ## Application structure
 - src/app/page.js composes the landing page sections.
+- src/app/properties/page.js renders the property discovery page (`PropertyListingPage`).
+- src/app/properties/[slug]/page.js renders the reusable `PropertyDetailTemplate` (`src/components/properties/`) dynamically from `src/data/properties.js`, with `src/app/properties/[slug]/not-found.js` handling unknown or unpublished slugs. Srijan Orizon and Aizan Property use the same template; `clientReviewMode` renders labelled content/media placeholders for unverified fields. Illustrative legacy sample records are excluded from public routes.
 - src/app/layout.js loads global/component styles and metadata.
-- src/components/layout contains header and explore/navigation interactions.
-- src/components/sections contains page sections; shared/EnquiryForm.js owns enquiry UI.
+- src/components/layout contains header and explore/navigation interactions (`ExploreBar` and `StickyMorphBar` route Explore actions to `/properties`).
+- src/components/properties contains modular detail-page template sections (`PropertyBreadcrumbs`, `PropertyHero`, `PropertyGallery`, `PropertyNavigation`, `PropertyOverview`, `PropertyStatus`, `PropertyVisualShowcase`, `AmenitiesGallery`, `AmenitiesList`, `FloorPlans`, `Specifications`, `PropertyLocation`, `RelatedProjects`, `PropertyEnquirySection`) and a shared `PropertyMediaPlaceholder`.
+- src/components/sections contains page sections (`PropertyListingPage.js` orchestrates `/properties`); `shared/` owns `EnquiryForm.js` (supporting optional `propertyContext`) and property listing controls (`PropertyFilters`, `PropertySort`, `PropertyGrid`, `PropertyCard`, `PropertyEmptyState`).
+- src/data/properties.js provides the central property catalogue and visibility/featured flags.
 - src/app/api/enquiry/route.js validates requests and sends server-side SMTP email.
-- src/lib/validations contains shared phone/email validation.
+- src/lib/validations contains shared phone/email validation; src/lib/utils/propertyFilters.js handles property filtering, sorting, and price formatting.
 - prisma/schema.prisma defines the PostgreSQL enquiry model.
 
 ## Overall flow

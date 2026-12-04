@@ -15,6 +15,8 @@ import '@/styles/Services.css';
 import '@/styles/WhyChooseUs.css';
 import '@/styles/ContactSection.css';
 import '@/styles/EnquiryForm.css';
+import '@/styles/Properties.css';
+import '@/styles/PropertyDetail.css';
 import '@/styles/Footer.css';
 
 /** @type {import('next').Metadata} */

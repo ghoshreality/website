@@ -24,14 +24,14 @@ import '@/styles/ContactSection.css';
 /* Contact details — replace with verified company information */
 const CONTACT_INFO = {
   address: {
-    line1: '[PLACEHOLDER — Office Address]',
-    line2: 'Kolkata, West Bengal, India',
-    mapsUrl: 'https://maps.google.com',
+    line1: "[PLACEHOLDER — Office Address]",
+    line2: "Kolkata, West Bengal, India",
+    mapsUrl: "https://maps.google.com",
   },
-  phone: '[PLACEHOLDER — +91 XXXXX XXXXX]',
-  email: '[PLACEHOLDER — enquiries@ghoshrealtors.com]',
-  hours: 'Monday – Saturday  ·  10:00 am – 7:00 pm',
-  whatsapp: '[PLACEHOLDER — +91 XXXXX XXXXX]',
+  phone: "[PLACEHOLDER — +91 81588 02407]",
+  email: "[PLACEHOLDER — enquiries@ghoshrealtors.com]",
+  hours: "Monday – Saturday  ·  10:00 am – 7:00 pm",
+  whatsapp: "[PLACEHOLDER — +91 81588 02407]",
 };
 
 export default function ContactSection() {

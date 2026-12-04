@@ -88,7 +88,6 @@ export default function ServicesSection() {
                   alt={service.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  style={{ objectFit: "cover" }}
                   loading="lazy"
                 />
                 <span className="service-card__number" aria-hidden="true">

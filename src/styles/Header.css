@@ -30,25 +30,13 @@
   cursor: pointer;
 }
 
-/* Square G monogram box — references the gold-bordered box in T00 */
+/* Official GR emblem from the supplied brand artwork */
 .header__logo-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.375rem;
+  display: block;
+  width: 3.625rem;
   height: 2.375rem;
-  border: 1px solid var(--color-accent);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--color-text-primary);
-  line-height: 1;
+  object-fit: contain;
   flex-shrink: 0;
-  transition: border-color var(--transition-fast);
-}
-
-.header__logo:hover .header__logo-mark {
-  border-color: var(--color-accent-dark);
 }
 
 .header__logo-text {
@@ -92,7 +80,7 @@
 
 .header__nav-link {
   font-family: 'Inter', sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--color-text-primary);
   letter-spacing: 0.02em;
@@ -113,11 +101,13 @@
   transition: width var(--transition-fast);
 }
 
-.header__nav-link:hover {
-  color: var(--color-accent);
+.header__nav-link:hover,
+.header__nav-link--active {
+  color: var(--color-accent-dark);
 }
 
-.header__nav-link:hover::after {
+.header__nav-link:hover::after,
+.header__nav-link--active::after {
   width: 100%;
 }
 
@@ -156,7 +146,7 @@
   background: var(--color-bg-dark);
   color: var(--color-text-hero);
   font-family: 'Inter', sans-serif;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;

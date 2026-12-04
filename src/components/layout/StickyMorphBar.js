@@ -21,6 +21,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { NAV_LINKS } from '@/components/layout/Header';
 import { EXPLORE_COLUMNS } from '@/components/layout/ExploreBar';
 
@@ -91,17 +92,16 @@ export default function StickyMorphBar() {
 
   /* ── 3. Smooth Nav Link Click ────────────────────────── */
   function handleNavClick(e, href) {
-    if (href.startsWith('#')) {
+    setMobileMenuOpen(false);
+    if (href.startsWith('/#') && window.location.pathname === '/') {
+      const target = document.querySelector(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (href.startsWith('#')) {
       e.preventDefault();
       document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-      setMobileMenuOpen(false);
-    }
-  }
-
-  function handleExploreClick() {
-    const target = document.querySelector('#presence') || document.querySelector('#contact');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -133,7 +133,14 @@ export default function StickyMorphBar() {
         >
           {/* Subtle brand mark on the left */}
           <div className="sticky-morph-bar__brand-badge">
-            <span className="header__logo-mark" aria-hidden="true">G</span>
+            <Image
+              src="/images/ghosh-realtors-emblem.png"
+              alt=""
+              aria-hidden="true"
+              className="header__logo-mark"
+              width={400}
+              height={260}
+            />
             <span className="header__logo-name hidden md:inline">Ghosh Realtors</span>
           </div>
 
@@ -146,12 +153,11 @@ export default function StickyMorphBar() {
               </div>
             ))}
 
-            {/* Explore Button */}
-            <button
-              type="button"
+            {/* Explore Button — routes to the Property Listing page */}
+            <Link
+              href="/properties"
               className="explore-bar__btn"
               aria-label="Explore Kolkata properties"
-              onClick={handleExploreClick}
             >
               <svg
                 width="14"
@@ -168,7 +174,7 @@ export default function StickyMorphBar() {
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
               Explore
-            </button>
+            </Link>
           </div>
 
           {/* Subtle hint telling user hovering reveals full navigation */}
@@ -187,7 +193,14 @@ export default function StickyMorphBar() {
         >
           {/* Logo */}
           <Link href="/" className="header__logo" aria-label="Ghosh Realtors — Home">
-            <span className="header__logo-mark" aria-hidden="true">G</span>
+            <Image
+              src="/images/ghosh-realtors-emblem.png"
+              alt=""
+              aria-hidden="true"
+              className="header__logo-mark"
+              width={400}
+              height={260}
+            />
             <span className="header__logo-text">
               <span className="header__logo-name">Ghosh Realtors</span>
               <span className="header__logo-sub">Kolkata · Since 1989</span>
@@ -199,13 +212,13 @@ export default function StickyMorphBar() {
             <ul className="header__nav-list" role="list">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="header__nav-link"
                     onClick={(e) => handleNavClick(e, link.href)}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -213,24 +226,23 @@ export default function StickyMorphBar() {
 
           {/* Actions */}
           <div className="header__actions">
-            <button
-              type="button"
+            <Link
+              href="/properties"
               className="header__search-btn"
-              aria-label="Search properties"
-              onClick={(e) => handleNavClick(e, '#presence')}
+              aria-label="Browse properties"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
-            </button>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              href="/#contact"
               className="header__cta"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              onClick={(e) => handleNavClick(e, '/#contact')}
             >
               Private Enquiry
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -245,18 +257,25 @@ export default function StickyMorphBar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
           >
-            <span className="header__logo-mark" aria-hidden="true">G</span>
+            <Image
+              src="/images/ghosh-realtors-emblem.png"
+              alt=""
+              aria-hidden="true"
+              className="header__logo-mark"
+              width={400}
+              height={260}
+            />
             <span>Ghosh Realtors</span>
             <span className="sticky-morph-bar__mobile-tag">Menu ↓</span>
           </button>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="btn-primary"
             style={{ fontSize: '0.625rem', padding: '0.5rem 1rem' }}
-            onClick={(e) => handleNavClick(e, '#contact')}
+            onClick={(e) => handleNavClick(e, '/#contact')}
           >
             Enquiry
-          </a>
+          </Link>
         </div>
 
       </div>
@@ -267,13 +286,13 @@ export default function StickyMorphBar() {
           <ul className="header__mobile-list" role="list">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
-                <a
+                <Link
                   href={link.href}
                   className="header__mobile-link"
                   onClick={(e) => handleNavClick(e, link.href)}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

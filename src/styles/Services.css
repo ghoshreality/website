@@ -72,6 +72,11 @@
   flex-shrink: 0;
 }
 
+.service-card__img-wrap img {
+  object-fit: cover;
+  object-position: center;
+}
+
 .service-card__number {
   position: absolute;
   bottom: 0.875rem;
@@ -105,7 +110,7 @@
 }
 
 .service-card__desc {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
   line-height: 1.65;
   flex: 1;

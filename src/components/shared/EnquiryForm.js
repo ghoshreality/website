@@ -34,6 +34,8 @@ import '@/styles/EnquiryForm.css';
 /* Enquiry category options */
 const CATEGORIES = [
   'Buying a property',
+  'Schedule a site visit',
+  'Brochure / floor plan request',
   'Selling a property',
   'Renting / Leasing',
   'Property investment',
@@ -45,7 +47,7 @@ const CATEGORIES = [
 const INITIAL_FORM = {
   fullName:  '',
   phone:     '',
-    email:     '',
+  email:     '',
   category:  '',
   message:   '',
 };
@@ -65,9 +67,20 @@ function validateEmail(value) {
  * EnquiryForm
  *
  * @param {string} whatsapp - WhatsApp phone number (with country code)
+ * @param {object} [propertyContext] - Optional { id, name, slug, location } when used on /properties/[slug]
+ * @param {string} [defaultCategory] - Optional preselected enquiry category
+ * @param {string} [heading] - Optional form heading override
  */
-export default function EnquiryForm({ whatsapp }) {
-  const [form, setForm]       = useState(INITIAL_FORM);
+export default function EnquiryForm({
+  whatsapp,
+  propertyContext = null,
+  defaultCategory = '',
+  heading = 'Tell us what you are looking for.',
+}) {
+  const [form, setForm] = useState({
+    ...INITIAL_FORM,
+    category: defaultCategory || '',
+  });
   const [errors, setErrors]   = useState({});
   const [status, setStatus]   = useState('idle'); // idle | submitting | success | error
   const [apiError, setApiError] = useState('');
@@ -121,10 +134,16 @@ export default function EnquiryForm({ whatsapp }) {
     setApiError('');
 
     try {
+      const payload = {
+        ...form,
+        ...(propertyContext?.name ? { propertyName: propertyContext.name } : {}),
+        ...(propertyContext?.slug ? { propertySlug: propertyContext.slug } : {}),
+      };
+
       const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -141,7 +160,10 @@ export default function EnquiryForm({ whatsapp }) {
 
       // Success — show confirmation and reset form
       setStatus('success');
-      setForm(INITIAL_FORM);
+      setForm({
+        ...INITIAL_FORM,
+        category: defaultCategory || '',
+      });
     } catch (err) {
       setStatus('error');
       setApiError(err.message || 'Unable to submit at this time. Please call us directly.');
@@ -150,10 +172,11 @@ export default function EnquiryForm({ whatsapp }) {
 
   /* ── WhatsApp message ───────────────────────────────── */
   function buildWhatsAppUrl() {
-    const number = whatsapp.replace(/[^+\d]/g, '');
-    const message = encodeURIComponent(
-      'Hello, I would like to enquire about a property with Ghosh Realtors.'
-    );
+    const number = (whatsapp || '').replace(/[^+\d]/g, '');
+    const contextText = propertyContext?.name
+      ? `Hello, I would like to enquire about ${propertyContext.name} (${propertyContext.slug}) with Ghosh Realtors.`
+      : 'Hello, I would like to enquire about a property with Ghosh Realtors.';
+    const message = encodeURIComponent(contextText);
     return `https://wa.me/${number}?text=${message}`;
   }
 
@@ -185,7 +208,17 @@ export default function EnquiryForm({ whatsapp }) {
   /* ── Form ───────────────────────────────────────────── */
   return (
     <div className="enquiry-form">
-      <h3 className="enquiry-form__heading">Tell us what you are looking for.</h3>
+      <h3 className="enquiry-form__heading">{heading}</h3>
+
+      {propertyContext?.name && (
+        <div className="enquiry-form__context" role="note">
+          <span className="enquiry-form__context-label">Project Reference</span>
+          <span className="enquiry-form__context-value">
+            {propertyContext.name}
+            {propertyContext.location ? ` · ${propertyContext.location}` : ''}
+          </span>
+        </div>
+      )}
 
       <form
         className="enquiry-form__form"

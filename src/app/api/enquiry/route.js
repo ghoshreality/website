@@ -10,6 +10,8 @@ const MAX_FIELD_LENGTHS = {
   email: 254,
   category: 80,
   message: 5000,
+  propertyName: 160,
+  propertySlug: 160,
 };
 
 // A small per-process throttle. Use an edge/WAF rate limit for multi-instance deployments.
@@ -85,6 +87,8 @@ function buildEmail(enquiry, submittedAt) {
     ['Phone number', enquiry.phone],
     ['Email address', enquiry.email || 'Not provided'],
     ['Enquiry category', enquiry.category],
+    ...(enquiry.propertyName ? [['Property', enquiry.propertyName]] : []),
+    ...(enquiry.propertySlug ? [['Property slug', enquiry.propertySlug]] : []),
     ['Additional message', enquiry.message || 'Not provided'],
     ['Submitted', submittedAt.toISOString()],
   ];
@@ -135,7 +139,17 @@ export async function POST(request) {
   const email = cleanField(body.email);
   const category = cleanField(body.category);
   const message = cleanField(body.message);
-  const values = { fullName, phone, email, category, message };
+  const propertyName = cleanField(body.propertyName).replace(/[\r\n]+/g, ' ');
+  const propertySlug = cleanField(body.propertySlug).replace(/[\r\n]+/g, '');
+  const values = {
+    fullName,
+    phone,
+    email,
+    category,
+    message,
+    propertyName,
+    propertySlug,
+  };
   const errors = {};
 
   for (const [field, maxLength] of Object.entries(MAX_FIELD_LENGTHS)) {
@@ -173,12 +187,16 @@ export async function POST(request) {
   const submittedAt = new Date();
   const { text, html } = buildEmail(values, submittedAt);
 
+  const subject = propertyName
+    ? `New Property Enquiry (${propertyName}) — Ghosh Realtors`
+    : 'New Property Enquiry — Ghosh Realtors';
+
   try {
     await transport.sendMail({
       from: sender,
       to: recipient,
       replyTo: email || undefined,
-      subject: 'New Property Enquiry — Ghosh Realtors',
+      subject,
       text,
       html,
     });
